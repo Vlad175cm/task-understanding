@@ -9,6 +9,11 @@ if [[ ! -f "$src/SKILL.md" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$src/question-bank.md" ]]; then
+  echo "error: question-bank.md not found in $src" >&2
+  exit 1
+fi
+
 mkdir -p "$(dirname "$dest")"
 
 if [[ -e "$dest" && ! -L "$dest" ]]; then
